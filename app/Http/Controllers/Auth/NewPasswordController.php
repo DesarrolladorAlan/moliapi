@@ -11,14 +11,41 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
+use OpenApi\Attributes as OA;
 
 class NewPasswordController extends Controller
 {
-    /**
-     * Handle an incoming new password request.
-     *
-     * @throws \Illuminate\Validation\ValidationException
-     */
+
+    #[OA\Post(
+        path: "/reset-password",
+        summary: "Actualizar contraseña con token",
+        description: "Recibe el token enviado por correo junto con la nueva contraseña para realizar el cambio.",
+        tags: ["Autenticación"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ["token", "email", "password", "password_confirmation"],
+                properties: [
+                    new OA\Property(property: "token", type: "string", description: "Token recibido por correo electrónico"),
+                    new OA\Property(property: "email", type: "string", format: "email", example: "diegoj1612@gmail.com"),
+                    new OA\Property(property: "password", type: "string", format: "password", example: "nueva_password123"),
+                    new OA\Property(property: "password_confirmation", type: "string", format: "password", example: "nueva_password123")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Contraseña actualizada exitosamente",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "status", type: "string", example: "Tu contraseña ha sido restablecida.")
+                    ]
+                )
+            ),
+            new OA\Response(response: 422, description: "Error de validación (token inválido, contraseñas no coinciden, etc.)")
+        ]
+    )]
     public function store(Request $request): JsonResponse
     {
         $request->validate([
