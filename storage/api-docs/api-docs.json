@@ -12,16 +12,20 @@
         {
             "url": "http://moliapi.test",
             "description": "Servidor Local Herd"
+        },
+        {
+            "url": "http://localhost:8000",
+            "description": "Servidor Local (artisan serve)"
         }
     ],
     "paths": {
-        "/login": {
+        "/api/login": {
             "post": {
                 "tags": [
                     "Autenticación"
                 ],
                 "summary": "Iniciar sesión",
-                "operationId": "42f77e072dec84b0e1094cca1228298e",
+                "operationId": "bc76a9d52929cab7a147ca7b5c527430",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -81,13 +85,13 @@
                 }
             }
         },
-        "/logout": {
+        "/api/logout": {
             "post": {
                 "tags": [
                     "Autenticación"
                 ],
                 "summary": "Cerrar sesión",
-                "operationId": "03afb12b342c2ea43bdc1de4f39e91a8",
+                "operationId": "0ab4e3cf7bc4f7ec81b48f7928c7de7c",
                 "responses": {
                     "200": {
                         "description": "Sesión cerrada correctamente",
@@ -113,17 +117,17 @@
                 ]
             }
         },
-        "/email/verification-notification": {
+        "/api/email/verification-notification": {
             "post": {
                 "tags": [
                     "Autenticación"
                 ],
                 "summary": "Reenviar enlace de verificación de email",
                 "description": "Envía un nuevo enlace de verificación al correo del usuario autenticado.",
-                "operationId": "7c01a354a5960445207bc5d2f17d547e",
+                "operationId": "21ff3f9f9b9e1407909089f864312e1c",
                 "responses": {
                     "200": {
-                        "description": "Enlace enviado correctamente",
+                        "description": "Enlace enviado correctamente o email ya verificado",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -138,9 +142,6 @@
                             }
                         }
                     },
-                    "302": {
-                        "description": "Redirección (si ya está verificado)"
-                    },
                     "401": {
                         "description": "No autenticado"
                     }
@@ -152,14 +153,14 @@
                 ]
             }
         },
-        "/reset-password": {
+        "/api/reset-password": {
             "post": {
                 "tags": [
                     "Autenticación"
                 ],
                 "summary": "Actualizar contraseña con token",
                 "description": "Recibe el token enviado por correo junto con la nueva contraseña para realizar el cambio.",
-                "operationId": "24b1c68468bf984b8806908f211f3827",
+                "operationId": "28566bf52aa8f35c19b304b2c2be3829",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -220,14 +221,14 @@
                 }
             }
         },
-        "/forgot-password": {
+        "/api/forgot-password": {
             "post": {
                 "tags": [
                     "Autenticación"
                 ],
                 "summary": "Solicitar enlace de restablecimiento de contraseña",
                 "description": "Envía un correo electrónico con el link para recuperar la cuenta.",
-                "operationId": "888e4aa5b202b170b9fe831da90048c6",
+                "operationId": "e6a36e6e48542536284f7f26f6cc4d7f",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -271,14 +272,14 @@
                 }
             }
         },
-        "/register": {
+        "/api/register": {
             "post": {
                 "tags": [
                     "Autenticación"
                 ],
                 "summary": "Registrar un nuevo usuario",
                 "description": "Crea una cuenta de usuario y retorna token de acceso.",
-                "operationId": "573de1fed352c1205a32c4d1b9877375",
+                "operationId": "18235ea6963e661c49bf381065779d6a",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -340,23 +341,20 @@
                             }
                         }
                     },
-                    "403": {
-                        "description": "Ya estás autenticado"
-                    },
                     "422": {
                         "description": "Error de validación"
                     }
                 }
             }
         },
-        "/verify-email/{id}/{hash}": {
+        "/api/verify-email/{id}/{hash}": {
             "get": {
                 "tags": [
                     "Autenticación"
                 ],
                 "summary": "Verificar dirección de correo electrónico",
                 "description": "Confirma el email del usuario mediante el enlace enviado por correo.",
-                "operationId": "9259c8d59d0ff37e9eb7677b82731d49",
+                "operationId": "2a87bcc29fb717d6dd51a631c1b13064",
                 "parameters": [
                     {
                         "name": "id",
@@ -396,8 +394,8 @@
                     }
                 ],
                 "responses": {
-                    "302": {
-                        "description": "Redirección al Dashboard"
+                    "200": {
+                        "description": "Email verificado correctamente"
                     },
                     "401": {
                         "description": "No autorizado"

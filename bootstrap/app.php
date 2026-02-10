@@ -19,17 +19,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class,
-            'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
-        ]);
-
-        // Excluir rutas de autenticación del CSRF para Swagger
-        $middleware->validateCsrfTokens(except: [
-            'login',
-            'register', 
-            'logout',
-            'forgot-password',
-            'reset-password',
-            'api/*',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

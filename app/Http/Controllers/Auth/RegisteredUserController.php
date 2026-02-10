@@ -7,7 +7,6 @@ use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use OpenApi\Attributes as OA;
@@ -15,7 +14,7 @@ use OpenApi\Attributes as OA;
 class RegisteredUserController extends Controller
 {
     #[OA\Post(
-        path: "/register",
+        path: "/api/register",
         summary: "Registrar un nuevo usuario",
         description: "Crea una cuenta de usuario y retorna token de acceso.",
         tags: ["Autenticación"],
@@ -43,7 +42,6 @@ class RegisteredUserController extends Controller
                     ]
                 )
             ),
-            new OA\Response(response: 403, description: "Ya estás autenticado"),
             new OA\Response(response: 422, description: "Error de validación")
         ]
     )]
@@ -62,8 +60,6 @@ class RegisteredUserController extends Controller
         ]);
 
         event(new Registered($user));
-
-        Auth::login($user);
 
         $token = $user->createToken('auth-token')->plainTextToken;
 

@@ -4,14 +4,14 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\RedirectResponse;
+
 use Illuminate\Http\Request;
 use OpenApi\Attributes as OA;
 
 class EmailVerificationNotificationController extends Controller
 {
     #[OA\Post(
-        path: "/email/verification-notification",
+        path: "/api/email/verification-notification",
         summary: "Reenviar enlace de verificación de email",
         description: "Envía un nuevo enlace de verificación al correo del usuario autenticado.",
         tags: ["Autenticación"],
@@ -19,21 +19,20 @@ class EmailVerificationNotificationController extends Controller
         responses: [
             new OA\Response(
                 response: 200,
-                description: "Enlace enviado correctamente",
+                description: "Enlace enviado correctamente o email ya verificado",
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: "status", type: "string", example: "verification-link-sent"),
                     ]
                 )
             ),
-            new OA\Response(response: 302, description: "Redirección (si ya está verificado)"),
             new OA\Response(response: 401, description: "No autenticado")
         ]
     )]
-    public function store(Request $request): JsonResponse|RedirectResponse
+    public function store(Request $request): JsonResponse
     {
         if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->intended('/dashboard');
+            return response()->json(['status' => 'email-already-verified']);
         }
 
         $request->user()->sendEmailVerificationNotification();

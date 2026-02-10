@@ -14,6 +14,10 @@ use OpenApi\Attributes as OA;
     url: "http://moliapi.test",
     description: "Servidor Local Herd"
 )]
+#[OA\Server(
+    url: "http://localhost:8000",
+    description: "Servidor Local (artisan serve)"
+)]
 #[OA\SecurityScheme(
     securityScheme: "bearerAuth",
     type: "http",

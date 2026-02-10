@@ -12,7 +12,7 @@ use OpenApi\Attributes as OA;
 class PasswordResetLinkController extends Controller
 {
     #[OA\Post(
-        path: "/forgot-password",
+        path: "/api/forgot-password",
         summary: "Solicitar enlace de restablecimiento de contraseña",
         description: "Envía un correo electrónico con el link para recuperar la cuenta.",
         tags: ["Autenticación"],
