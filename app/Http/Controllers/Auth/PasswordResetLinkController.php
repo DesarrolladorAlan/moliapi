@@ -54,7 +54,7 @@ class PasswordResetLinkController extends Controller
             ]);
         }
 
-        return response()->json(['status' => __($status)]);
+        return $this->successResponse(['status' => __($status)]);
     }
 }
 

@@ -29,18 +29,14 @@ class VerifyEmailController extends Controller
     public function __invoke(EmailVerificationRequest $request): JsonResponse
     {
         if ($request->user()->hasVerifiedEmail()) {
-            return response()->json([
-                'message' => 'El email ya fue verificado anteriormente.',
-            ]);
+            return $this->successResponse(message: 'El email ya fue verificado anteriormente.');
         }
 
         if ($request->user()->markEmailAsVerified()) {
             event(new Verified($request->user()));
         }
 
-        return response()->json([
-            'message' => 'Email verificado correctamente.',
-        ]);
+        return $this->successResponse(message: 'Email verificado correctamente.');
     }
 }
 

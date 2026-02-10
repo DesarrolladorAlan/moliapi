@@ -49,11 +49,10 @@ class AuthenticatedSessionController extends Controller
         $user = User::where('email', $request->email)->first();
         $token = $user->createToken('auth-token')->plainTextToken;
 
-        return response()->json([
-            'message' => 'Inicio de sesión exitoso',
+        return $this->successResponse([
             'user' => $user,
             'token' => $token,
-        ]);
+        ], 'Inicio de sesión exitoso');
     }
 
     #[OA\Post(
@@ -75,12 +74,9 @@ class AuthenticatedSessionController extends Controller
     )]
     public function destroy(Request $request): JsonResponse
     {
-        // Eliminar el token actual del usuario
         $request->user()->currentAccessToken()->delete();
 
-        return response()->json([
-            'message' => 'Sesión cerrada exitosamente',
-        ]);
+        return $this->successResponse(message: 'Sesión cerrada exitosamente');
     }
 }
 

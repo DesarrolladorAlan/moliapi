@@ -63,11 +63,10 @@ class RegisteredUserController extends Controller
 
         $token = $user->createToken('auth-token')->plainTextToken;
 
-        return response()->json([
-            'message' => 'Usuario registrado exitosamente',
+        return $this->createdResponse([
             'user' => $user,
             'token' => $token,
-        ], 201);
+        ], 'Usuario registrado exitosamente');
     }
 }
 

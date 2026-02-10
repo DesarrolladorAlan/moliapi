@@ -32,12 +32,12 @@ class EmailVerificationNotificationController extends Controller
     public function store(Request $request): JsonResponse
     {
         if ($request->user()->hasVerifiedEmail()) {
-            return response()->json(['status' => 'email-already-verified']);
+            return $this->successResponse(['status' => 'email-already-verified']);
         }
 
         $request->user()->sendEmailVerificationNotification();
 
-        return response()->json(['status' => 'verification-link-sent']);
+        return $this->successResponse(['status' => 'verification-link-sent']);
     }
 }
 
