@@ -5,9 +5,8 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use OpenApi\Attributes as OA;
@@ -15,9 +14,15 @@ use OpenApi\Attributes as OA;
 class RegisteredUserController extends Controller
 {
     #[OA\Post(
+<<<<<<< HEAD
         path: "/register",
         summary: "Registrar un nuevo usuario",
         description: "Crea una cuenta de usuario, dispara el evento de registro (para envío de emails) e inicia sesión automáticamente.",
+=======
+        path: "/api/register",
+        summary: "Registrar un nuevo usuario",
+        description: "Crea una cuenta de usuario y retorna token de acceso.",
+>>>>>>> feature/authentication-authorization
         tags: ["Autenticación"],
         requestBody: new OA\RequestBody(
             required: true,
@@ -52,8 +57,16 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
-        Auth::login($user);
+        $token = $user->createToken('auth-token')->plainTextToken;
 
-        return response()->noContent();
+        return $this->createdResponse([
+            'user' => $user,
+            'token' => $token,
+        ], 'Usuario registrado exitosamente');
     }
+<<<<<<< HEAD
 }
+=======
+}
+
+>>>>>>> feature/authentication-authorization

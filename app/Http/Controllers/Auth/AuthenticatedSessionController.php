@@ -4,16 +4,25 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+<<<<<<< HEAD
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+=======
+>>>>>>> feature/authentication-authorization
 use OpenApi\Attributes as OA;
 
 #[OA\Tag(name: "Autenticación", description: "Endpoints para manejar la sesión del usuario")]
 class AuthenticatedSessionController extends Controller
 {
     #[OA\Post(
+<<<<<<< HEAD
         path: "/login",
+=======
+        path: "/api/login",
+>>>>>>> feature/authentication-authorization
         summary: "Iniciar sesión",
         tags: ["Autenticación"],
         requestBody: new OA\RequestBody(
@@ -35,9 +44,13 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
-        $request->session()->regenerate();
+        $user = User::where('email', $request->email)->first();
+        $token = $user->createToken('auth-token')->plainTextToken;
 
-        return response()->noContent();
+        return $this->successResponse([
+            'user' => $user,
+            'token' => $token,
+        ], 'Inicio de sesión exitoso');
     }
 
     #[OA\Post(
@@ -51,12 +64,8 @@ class AuthenticatedSessionController extends Controller
     )]
     public function destroy(Request $request): Response
     {
-        Auth::guard('web')->logout();
+        $request->user()->currentAccessToken()->delete();
 
-        $request->session()->invalidate();
-
-        $request->session()->regenerateToken();
-
-        return response()->noContent();
+        return $this->successResponse(message: 'Sesión cerrada exitosamente');
     }
 }
