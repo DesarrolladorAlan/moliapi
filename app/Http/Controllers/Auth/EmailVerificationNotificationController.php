@@ -11,7 +11,7 @@ use OpenApi\Attributes as OA;
 class EmailVerificationNotificationController extends Controller
 {
     #[OA\Post(
-        path: "/email/verification-notification",
+        path: "/api/email/verification-notification",
         summary: "Reenviar enlace de verificación de email",
         description: "Envía un nuevo enlace de verificación al correo del usuario autenticado si aún no ha sido verificado.",
         tags: ["Autenticación"],

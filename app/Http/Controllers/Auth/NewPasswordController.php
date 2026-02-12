@@ -17,7 +17,7 @@ class NewPasswordController extends Controller
 {
 
     #[OA\Post(
-        path: "/reset-password",
+        path: "/api/reset-password",
         summary: "Actualizar contraseña con token",
         description: "Recibe el token enviado por correo junto con la nueva contraseña para realizar el cambio.",
         tags: ["Autenticación"],

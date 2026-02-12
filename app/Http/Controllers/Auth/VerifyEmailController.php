@@ -11,7 +11,7 @@ use OpenApi\Attributes as OA;
 class VerifyEmailController extends Controller
 {
     #[OA\Get(
-        path: "/verify-email/{id}/{hash}",
+        path: "/api/verify-email/{id}/{hash}",
         summary: "Verificar dirección de correo electrónico",
         description: "Confirma el email del usuario mediante el enlace enviado por correo. Redirige al frontend tras finalizar.",
         tags: ["Autenticación"],

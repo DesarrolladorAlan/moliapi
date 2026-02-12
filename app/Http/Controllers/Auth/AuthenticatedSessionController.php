@@ -7,22 +7,14 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-<<<<<<< HEAD
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
-=======
->>>>>>> feature/authentication-authorization
 use OpenApi\Attributes as OA;
 
 #[OA\Tag(name: "Autenticación", description: "Endpoints para manejar la sesión del usuario")]
 class AuthenticatedSessionController extends Controller
 {
     #[OA\Post(
-<<<<<<< HEAD
-        path: "/login",
-=======
         path: "/api/login",
->>>>>>> feature/authentication-authorization
         summary: "Iniciar sesión",
         tags: ["Autenticación"],
         requestBody: new OA\RequestBody(
@@ -40,7 +32,7 @@ class AuthenticatedSessionController extends Controller
             new OA\Response(response: 422, description: "Error de validación (credenciales incorrectas o formato inválido)")
         ]
     )]
-    public function store(LoginRequest $request): Response
+    public function store(LoginRequest $request): JsonResponse
     {
         $request->authenticate();
 
@@ -54,7 +46,7 @@ class AuthenticatedSessionController extends Controller
     }
 
     #[OA\Post(
-        path: "/logout",
+        path: "/api/logout",
         summary: "Cerrar sesión",
         tags: ["Autenticación"],
         security: [["bearerAuth" => []]],
@@ -62,7 +54,7 @@ class AuthenticatedSessionController extends Controller
             new OA\Response(response: 204, description: "Sesión cerrada correctamente")
         ]
     )]
-    public function destroy(Request $request): Response
+    public function destroy(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();
 

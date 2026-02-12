@@ -14,15 +14,9 @@ use OpenApi\Attributes as OA;
 class RegisteredUserController extends Controller
 {
     #[OA\Post(
-<<<<<<< HEAD
-        path: "/register",
-        summary: "Registrar un nuevo usuario",
-        description: "Crea una cuenta de usuario, dispara el evento de registro (para envío de emails) e inicia sesión automáticamente.",
-=======
         path: "/api/register",
         summary: "Registrar un nuevo usuario",
-        description: "Crea una cuenta de usuario y retorna token de acceso.",
->>>>>>> feature/authentication-authorization
+        description: "Crea una cuenta de usuario, dispara el evento de registro (para envío de emails) e inicia sesión automáticamente.",
         tags: ["Autenticación"],
         requestBody: new OA\RequestBody(
             required: true,
@@ -37,11 +31,11 @@ class RegisteredUserController extends Controller
             )
         ),
         responses: [
-            new OA\Response(response: 204, description: "Usuario registrado e inicio de sesión exitoso"),
+            new OA\Response(response: 201, description: "Usuario registrado exitosamente"),
             new OA\Response(response: 422, description: "Error de validación (email duplicado, contraseñas no coinciden, etc.)")
         ]
     )]
-    public function store(Request $request): Response
+    public function store(Request $request): JsonResponse
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -64,9 +58,4 @@ class RegisteredUserController extends Controller
             'token' => $token,
         ], 'Usuario registrado exitosamente');
     }
-<<<<<<< HEAD
 }
-=======
-}
-
->>>>>>> feature/authentication-authorization
