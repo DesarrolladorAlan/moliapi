@@ -51,10 +51,13 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
+        // Assign default role
+        $user->assignRole('user');
+
         $token = $user->createToken('auth-token')->plainTextToken;
 
         return $this->createdResponse([
-            'user' => $user,
+            'user' => $user->load('roles'),
             'token' => $token,
         ], 'Usuario registrado exitosamente');
     }

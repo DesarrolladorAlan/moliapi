@@ -1,111 +1,122 @@
-# Configuración del Proyecto
+# MoliApi — Laravel Backend Template
 
-Para comenzar a usar este proyecto, sigue los siguientes pasos:
+Plantilla backend lista para usar en nuevos proyectos. Incluye autenticación, roles/permisos, documentación API y respuestas JSON estandarizadas.
 
-1.  **Clonar el repositorio:**
-    ```bash
-    git clone <URL_DEL_REPOSITORIO>
-    ```
-    (Reemplaza `<URL_DEL_REPOSITORIO>` con la URL real de tu repositorio.)
+## Stack Tecnológico
 
-2.  **Instalar dependencias de Composer:**
-    ```bash
-    composer install
-    ```
+- **PHP** ^8.2
+- **Laravel** ^12.0
+- **Laravel Sanctum** — Autenticación API con tokens
+- **L5-Swagger** — Documentación OpenAPI automática
+- **Spatie Permission** — Roles y permisos
+- **Pest** — Testing
 
-3.  **Configurar el archivo de entorno:**
-    Copia el archivo `.env.example` a `.env`:
-    ```bash
-    cp .env.example .env
-    ```
+## Instalación Rápida
 
-4.  **Configurar la base de datos PostgreSQL en el archivo `.env`:**
-    Abre el archivo `.env` y busca las siguientes líneas. Descomenta y configura los valores para tu base de datos PostgreSQL:
+```bash
+# 1. Clonar el repositorio
+git clone <URL_DEL_REPOSITORIO>
+cd MoliApi
 
-    ```
-    DB_CONNECTION=pgsql
-    DB_HOST=127.0.0.1
-    DB_PORT=5432
-    DB_DATABASE=your_database_name
-    DB_USERNAME=your_username
-    DB_PASSWORD=your_password
-    ```
-    Asegúrate de cambiar `your_database_name`, `your_username`, y `your_password` por los valores correctos de tu entorno.
+# 2. Instalar dependencias
+composer install
 
-5.  **Generar la clave de aplicación:**
-    ```bash
-    php artisan key:generate
-    ```
+# 3. Configurar entorno
+cp .env.example .env
+php artisan key:generate
 
-6.  **Limpiar la caché de configuración:**
-    ```bash
-    php artisan optimize:clear
-    ```
+# 4. Configurar base de datos en .env
+# Editar DB_CONNECTION, DB_HOST, DB_DATABASE, etc.
 
----
+# 5. Ejecutar migraciones y seeders
+php artisan migrate --seed
 
-# Diagramas de Base de Datos
-Table tipo_documento {
-  id integer [pk]
-  tipo string
+# 6. Iniciar servidor
+php artisan serve
+```
+
+## Bases de Datos Soportadas
+
+Cambia `DB_CONNECTION` en tu `.env`:
+
+| Motor | Valor | Puerto Default |
+|---|---|---|
+| SQLite | `sqlite` | — |
+| PostgreSQL | `pgsql` | 5432 |
+| MySQL | `mysql` | 3306 |
+| SQL Server | `sqlsrv` | 1433 |
+
+## Endpoints de Autenticación
+
+| Método | Ruta | Descripción | Auth |
+|---|---|---|---|
+| POST | `/api/register` | Registrar usuario | No |
+| POST | `/api/login` | Iniciar sesión | No |
+| POST | `/api/logout` | Cerrar sesión | Bearer |
+| POST | `/api/forgot-password` | Solicitar reset | No |
+| POST | `/api/reset-password` | Resetear contraseña | No |
+| GET | `/api/verify-email/{id}/{hash}` | Verificar email | Bearer |
+| POST | `/api/email/verification-notification` | Reenviar verificación | Bearer |
+
+## Endpoints de Roles (Admin)
+
+| Método | Ruta | Descripción | Auth |
+|---|---|---|---|
+| GET | `/api/roles` | Listar roles | Bearer + admin |
+| POST | `/api/roles` | Crear rol | Bearer + admin |
+| GET | `/api/roles/{id}` | Ver rol | Bearer + admin |
+| PUT | `/api/roles/{id}` | Actualizar rol | Bearer + admin |
+| DELETE | `/api/roles/{id}` | Eliminar rol | Bearer + admin |
+| POST | `/api/users/{id}/assign-role` | Asignar rol a usuario | Bearer + admin |
+| POST | `/api/users/{id}/remove-role` | Quitar rol a usuario | Bearer + admin |
+
+## Roles por Defecto
+
+| Rol | Permisos |
+|---|---|
+| `admin` | `manage-users`, `manage-roles`, `view-dashboard` |
+| `moderator` | `manage-users`, `view-dashboard` |
+| `user` | `view-dashboard` |
+
+## Documentación API
+
+Disponible en: `http://localhost:8000/api/documentation`
+
+## Estructura del Proyecto
+
+```
+app/
+├── Http/
+│   ├── Controllers/
+│   │   ├── Api/          ← Tus controllers de negocio aquí
+│   │   └── Auth/         ← Controllers de autenticación
+│   ├── Middleware/
+│   └── Requests/
+├── Models/
+└── Traits/
+    └── ApiResponse.php   ← Respuestas JSON estandarizadas
+```
+
+## Formato de Respuesta JSON
+
+Todas las respuestas siguen este formato:
+
+```json
+{
+    "success": true,
+    "message": "Operación exitosa",
+    "data": { ... }
 }
- 
-Table usuario {
-  id integer [pk]
-  user varchar2
-  password_hashed varchar2
-  estado varchar2
-}
+```
 
-Table perfil_ciudadano {
-  id integer [pk]
-  id_usuario integer
-  id_tipo_doc integer
-  nro_doc varchar2
-  mail varchar2
-  telefono varchar2
-  nombre varchar2
-  paterno varchar2
-  materno varchar2
-  pais varchar2
-  fecha_nacimiento date
-  sexo varchar2
-  razon_social varchar2
-}
+## Tests
 
-Table tramite {
-  id integer [pk]
-  codigo_expediente varchar2
-  fecha_creacion datetime
-  asunto varchar2
-  destacado bool // default false 
-  vencido bool // default false
-  id_tipo_tramite integer
-  id_estado_tramite integer 
-  id_origen integer 
-}
+```bash
+php artisan test
+```
 
-Table notificacion_casilla {
-  id integer [pk]
-  id_usuario integer [note: 'Dueño de la casilla']
-  id_tramite integer [note: 'Link al expediente']
-  asunto varchar2 [note: 'Título del mensaje']
-  cuerpo_mensaje text [note: 'Contenido HTML/Texto del comunicado']
-  fecha_envio datetime [default: `now()`]
-  fecha_lectura datetime [note: 'NULL = No leído. Timestamp = Leído']
-  eliminado boolean [default: false, note: 'Para la papelera']
-  destacado boolean [default: false, note: 'Para favoritos']
-}
+Los tests usan SQLite en memoria, independiente de tu BD de producción.
 
-Table log_signin {
-  id integer [pk]
-  codigo varchar2
-  id_usuario integer [pk]
-  estado boolean
-}
+## Licencia
 
-Ref: notificacion_casilla.id_usuario > usuario.id
-Ref: notificacion_casilla.id_tramite > tramite.id 
-Ref: log_signin.id_usuario > usuario.id
-Ref: perfil_ciudadano.id_usuario - usuario.id
-Ref: perfil_ciudadano.id_tipo_doc > tipo_documento.id
+MIT

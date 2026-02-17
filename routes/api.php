@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\NewPasswordController;
@@ -29,7 +30,10 @@ Route::post('/reset-password', [NewPasswordController::class, 'store'])
 // =============================================
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/user', function (Request $request) {
-        return $request->user();
+        return response()->json([
+            'success' => true,
+            'data' => $request->user()->load('roles', 'permissions'),
+        ]);
     });
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
@@ -42,5 +46,15 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
         ->middleware('throttle:6,1')
         ->name('api.verification.send');
-});
 
+    // =============================================
+    // Rutas de administración de Roles (solo admin)
+    // =============================================
+    Route::middleware(['role:admin'])->group(function () {
+        Route::apiResource('roles', RoleController::class);
+        Route::post('/users/{id}/assign-role', [RoleController::class, 'assignRole'])
+            ->name('api.users.assign-role');
+        Route::post('/users/{id}/remove-role', [RoleController::class, 'removeRole'])
+            ->name('api.users.remove-role');
+    });
+});

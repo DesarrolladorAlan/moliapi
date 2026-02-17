@@ -40,7 +40,7 @@ class AuthenticatedSessionController extends Controller
         $token = $user->createToken('auth-token')->plainTextToken;
 
         return $this->successResponse([
-            'user' => $user,
+            'user' => $user->load('roles'),
             'token' => $token,
         ], 'Inicio de sesión exitoso');
     }
