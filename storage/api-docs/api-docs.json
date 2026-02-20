@@ -15,12 +15,412 @@
         }
     ],
     "paths": {
+        "/api/roles": {
+            "get": {
+                "tags": [
+                    "Roles y Permisos"
+                ],
+                "summary": "Listar todos los roles",
+                "description": "Listar todos los roles con sus permisos.",
+                "operationId": "ca86f0a206144dfbd695b749b4b28f9d",
+                "responses": {
+                    "200": {
+                        "description": "Lista de roles obtenida exitosamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": [
+                            "admin"
+                        ]
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Roles y Permisos"
+                ],
+                "summary": "Crear un nuevo rol",
+                "description": "Crear un nuevo rol.",
+                "operationId": "341b8b162b61267c7bd187500aea5bc4",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "editor"
+                                    },
+                                    "permissions": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "view-dashboard"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Rol creado exitosamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": [
+                            "admin"
+                        ]
+                    }
+                ]
+            }
+        },
+        "/api/roles/{id}": {
+            "get": {
+                "tags": [
+                    "Roles y Permisos"
+                ],
+                "summary": "Ver un rol específico",
+                "description": "Mostrar un rol específico con sus permisos.",
+                "operationId": "15c404caf238f1861c81f68205d328e5",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Rol obtenido exitosamente"
+                    },
+                    "404": {
+                        "description": "Rol no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": [
+                            "admin"
+                        ]
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Roles y Permisos"
+                ],
+                "summary": "Actualizar un rol",
+                "description": "Actualizar un rol existente.",
+                "operationId": "c73ab816ae8fb7c34a995d37ba577082",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "editor"
+                                    },
+                                    "permissions": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "view-dashboard",
+                                            "manage-users"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Rol actualizado exitosamente"
+                    },
+                    "404": {
+                        "description": "Rol no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": [
+                            "admin"
+                        ]
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Roles y Permisos"
+                ],
+                "summary": "Eliminar un rol",
+                "description": "Eliminar un rol.",
+                "operationId": "ffa6ef115d86b00cc6c54a6210019f9c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Rol eliminado exitosamente"
+                    },
+                    "404": {
+                        "description": "Rol no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": [
+                            "admin"
+                        ]
+                    }
+                ]
+            }
+        },
+        "/api/users/{id}/assign-role": {
+            "post": {
+                "tags": [
+                    "Roles y Permisos"
+                ],
+                "summary": "Asignar rol a un usuario",
+                "description": "Asignar un rol a un usuario.",
+                "operationId": "e0b295f3ced0f03d6105a6dfd26ca262",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del usuario",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "role"
+                                ],
+                                "properties": {
+                                    "role": {
+                                        "type": "string",
+                                        "example": "moderator"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Rol asignado exitosamente"
+                    },
+                    "404": {
+                        "description": "Usuario o rol no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": [
+                            "admin"
+                        ]
+                    }
+                ]
+            }
+        },
+        "/api/users/{id}/remove-role": {
+            "post": {
+                "tags": [
+                    "Roles y Permisos"
+                ],
+                "summary": "Quitar rol de un usuario",
+                "description": "Quitar un rol de un usuario.",
+                "operationId": "9f849d180289255e4155a6bbb0e5910f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del usuario",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "role"
+                                ],
+                                "properties": {
+                                    "role": {
+                                        "type": "string",
+                                        "example": "moderator"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Rol removido exitosamente"
+                    },
+                    "404": {
+                        "description": "Usuario no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": [
+                            "admin"
+                        ]
+                    }
+                ]
+            }
+        },
+        "/api/user": {
+            "get": {
+                "tags": [
+                    "Usuario"
+                ],
+                "summary": "Obtener perfil del usuario autenticado",
+                "description": "Retorna los datos del usuario actual con sus roles y permisos.",
+                "operationId": "dd48b9887ac0e98fac70ebd3da3eb645",
+                "responses": {
+                    "200": {
+                        "description": "Datos del usuario",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "name": {
+                                                    "type": "string",
+                                                    "example": "Admin Tester"
+                                                },
+                                                "email": {
+                                                    "type": "string",
+                                                    "example": "admin@test.com"
+                                                },
+                                                "roles": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer"
+                                                            },
+                                                            "name": {
+                                                                "type": "string",
+                                                                "example": "admin"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Perfil obtenido exitosamente"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": [
+                            "profile"
+                        ]
+                    }
+                ]
+            }
+        },
         "/api/login": {
             "post": {
                 "tags": [
                     "Autenticación"
                 ],
                 "summary": "Iniciar sesión",
+                "description": "Autentica al usuario y devuelve un token Bearer OAuth2 para usar en peticiones protegidas.",
                 "operationId": "bc76a9d52929cab7a147ca7b5c527430",
                 "requestBody": {
                     "required": true,
@@ -35,12 +435,12 @@
                                     "email": {
                                         "type": "string",
                                         "format": "email",
-                                        "example": "diegoj1612@gmail.com"
+                                        "example": "admin@test.com"
                                     },
                                     "password": {
                                         "type": "string",
                                         "format": "password",
-                                        "example": "password123"
+                                        "example": "password"
                                     }
                                 },
                                 "type": "object"
@@ -49,11 +449,47 @@
                     }
                 },
                 "responses": {
-                    "204": {
-                        "description": "Sesión iniciada correctamente"
+                    "200": {
+                        "description": "Sesión iniciada correctamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Inicio de sesión exitoso"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "token_type": {
+                                                    "type": "string",
+                                                    "example": "Bearer"
+                                                },
+                                                "access_token": {
+                                                    "type": "string"
+                                                },
+                                                "expires_in": {
+                                                    "type": "integer",
+                                                    "example": 1296000
+                                                },
+                                                "user": {
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
                     },
                     "422": {
-                        "description": "Error de validación (credenciales incorrectas o formato inválido)"
+                        "description": "Credenciales incorrectas o formato inválido"
                     }
                 }
             }
@@ -64,15 +500,19 @@
                     "Autenticación"
                 ],
                 "summary": "Cerrar sesión",
+                "description": "Revoca el token OAuth2 actual del usuario.",
                 "operationId": "0ab4e3cf7bc4f7ec81b48f7928c7de7c",
                 "responses": {
-                    "204": {
+                    "200": {
                         "description": "Sesión cerrada correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
                     }
                 },
                 "security": [
                     {
-                        "bearerAuth": []
+                        "oauth2": []
                     }
                 ]
             }
@@ -111,7 +551,7 @@
                 },
                 "security": [
                     {
-                        "bearerAuth": []
+                        "oauth2": []
                     }
                 ]
             }
@@ -349,17 +789,37 @@
     },
     "components": {
         "securitySchemes": {
-            "bearerAuth": {
-                "type": "http",
-                "description": "Usa un token Bearer para autenticarte",
-                "name": "Authorization",
-                "in": "header",
-                "bearerFormat": "JWT",
-                "scheme": "bearer"
+            "oauth2": {
+                "type": "oauth2",
+                "description": "OAuth 2.0 - Password: client_id=019c7bf2-f387-73e5-a12a-1ea67090b148 | secret=TEFymphD40qUsUmnOA2uNzqNjrdIjvpa83gAwyuq",
+                "flows": {
+                    "password": {
+                        "tokenUrl": "http://moliapi.test/oauth/token",
+                        "refreshUrl": "http://moliapi.test/oauth/token",
+                        "scopes": {
+                            "profile": "Acceso a información básica del perfil",
+                            "admin": "Acceso a funciones administrativas"
+                        }
+                    },
+                    "clientCredentials": {
+                        "tokenUrl": "http://moliapi.test/oauth/token",
+                        "scopes": {
+                            "service": "Acceso para comunicación servicio-a-servicio"
+                        }
+                    }
+                }
             }
         }
     },
     "tags": [
+        {
+            "name": "Roles y Permisos",
+            "description": "Gestión de roles y permisos (solo admin)"
+        },
+        {
+            "name": "Usuario",
+            "description": "Información del usuario autenticado"
+        },
         {
             "name": "Autenticación",
             "description": "Endpoints para manejar la sesión del usuario"

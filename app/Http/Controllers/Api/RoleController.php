@@ -20,7 +20,7 @@ class RoleController extends Controller
         path: "/api/roles",
         summary: "Listar todos los roles",
         tags: ["Roles y Permisos"],
-        security: [["bearerAuth" => []]],
+        security: [["oauth2" => ["admin"]]],
         responses: [
             new OA\Response(response: 200, description: "Lista de roles obtenida exitosamente"),
             new OA\Response(response: 401, description: "No autenticado"),
@@ -41,7 +41,7 @@ class RoleController extends Controller
         path: "/api/roles",
         summary: "Crear un nuevo rol",
         tags: ["Roles y Permisos"],
-        security: [["bearerAuth" => []]],
+        security: [["oauth2" => ["admin"]]],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(
@@ -89,7 +89,7 @@ class RoleController extends Controller
         path: "/api/roles/{id}",
         summary: "Ver un rol específico",
         tags: ["Roles y Permisos"],
-        security: [["bearerAuth" => []]],
+        security: [["oauth2" => ["admin"]]],
         parameters: [
             new OA\Parameter(
                 name: "id",
@@ -117,7 +117,7 @@ class RoleController extends Controller
         path: "/api/roles/{id}",
         summary: "Actualizar un rol",
         tags: ["Roles y Permisos"],
-        security: [["bearerAuth" => []]],
+        security: [["oauth2" => ["admin"]]],
         parameters: [
             new OA\Parameter(
                 name: "id",
@@ -177,7 +177,7 @@ class RoleController extends Controller
         path: "/api/roles/{id}",
         summary: "Eliminar un rol",
         tags: ["Roles y Permisos"],
-        security: [["bearerAuth" => []]],
+        security: [["oauth2" => ["admin"]]],
         parameters: [
             new OA\Parameter(
                 name: "id",
@@ -212,7 +212,7 @@ class RoleController extends Controller
         path: "/api/users/{id}/assign-role",
         summary: "Asignar rol a un usuario",
         tags: ["Roles y Permisos"],
-        security: [["bearerAuth" => []]],
+        security: [["oauth2" => ["admin"]]],
         parameters: [
             new OA\Parameter(
                 name: "id",
@@ -261,7 +261,7 @@ class RoleController extends Controller
         path: "/api/users/{id}/remove-role",
         summary: "Quitar rol de un usuario",
         tags: ["Roles y Permisos"],
-        security: [["bearerAuth" => []]],
+        security: [["oauth2" => ["admin"]]],
         parameters: [
             new OA\Parameter(
                 name: "id",

@@ -3,38 +3,24 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
 
 class RoleSeeder extends Seeder
 {
     /**
-     * Seed the application's database with default roles and permissions.
+     * Seed the application's database with default roles.
      */
     public function run(): void
     {
         // Reset cached roles and permissions
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // Create permissions
-        $permissions = [
-            'view-dashboard',
-            'manage-users',
-            'manage-roles',
-        ];
+        // Create roles for the 'api' guard (used by Passport)
+        $admin = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'api']);
+        $user = Role::firstOrCreate(['name' => 'user', 'guard_name' => 'api']);
+        $moderator = Role::firstOrCreate(['name' => 'moderator', 'guard_name' => 'api']);
 
-        foreach ($permissions as $permission) {
-            Permission::firstOrCreate(['name' => $permission]);
-        }
-
-        // Create roles and assign permissions
-        $admin = Role::firstOrCreate(['name' => 'admin']);
-        $admin->syncPermissions($permissions);
-
-        $moderator = Role::firstOrCreate(['name' => 'moderator']);
-        $moderator->syncPermissions(['manage-users', 'view-dashboard']);
-
-        $user = Role::firstOrCreate(['name' => 'user']);
-        $user->syncPermissions(['view-dashboard']);
+        $this->command->info('Roles creados: admin, user, moderator (guard: api)');
     }
 }

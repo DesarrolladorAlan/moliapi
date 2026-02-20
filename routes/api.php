@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\RoleController;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\NewPasswordController;
@@ -28,13 +29,9 @@ Route::post('/reset-password', [NewPasswordController::class, 'store'])
 // =============================================
 // Rutas protegidas (requieren token Bearer)
 // =============================================
-Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/user', function (Request $request) {
-        return response()->json([
-            'success' => true,
-            'data' => $request->user()->load('roles', 'permissions'),
-        ]);
-    });
+Route::middleware(['auth:api'])->group(function () {
+    Route::get('/user', [UserController::class, 'show'])
+        ->name('api.user');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('api.logout');

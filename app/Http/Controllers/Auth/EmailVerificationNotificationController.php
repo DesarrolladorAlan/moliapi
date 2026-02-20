@@ -15,7 +15,7 @@ class EmailVerificationNotificationController extends Controller
         summary: "Reenviar enlace de verificación de email",
         description: "Envía un nuevo enlace de verificación al correo del usuario autenticado si aún no ha sido verificado.",
         tags: ["Autenticación"],
-        security: [["bearerAuth" => []]],
+        security: [["oauth2" => []]],
         responses: [
             new OA\Response(
                 response: 200,

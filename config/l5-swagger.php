@@ -47,6 +47,14 @@ return [
                     base_path('app'),
                 ],
             ],
+
+            'ui' => [
+                'authorization' => [
+                    'oauth2' => [
+                        'use_pkce_with_authorization_code_grant' => true,
+                    ],
+                ],
+            ],
         ],
     ],
     'defaults' => [
@@ -304,7 +312,7 @@ return [
                     /*
                      * If set to true, adds PKCE to AuthorizationCodeGrant flow
                      */
-                    'use_pkce_with_authorization_code_grant' => false,
+                    'use_pkce_with_authorization_code_grant' => true,
                 ],
             ],
         ],

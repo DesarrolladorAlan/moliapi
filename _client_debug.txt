@@ -1,0 +1,14 @@
+stdClass Object
+(
+    [id] => 019c7bb8-40cd-7279-baae-bfd44d888ab2
+    [owner_type] => 
+    [owner_id] => 
+    [name] => Swagger Confidential
+    [secret] => $2y$12$37zHzeJpz0HWL64DwI4/9OkFRLq3yrTelHWTZtBfGdpkyiAwdJuui
+    [provider] => 
+    [redirect_uris] => ["http:\/\/moliapi.test\/api\/oauth2-callback"]
+    [grant_types] => ["authorization_code","refresh_token"]
+    [revoked] => 
+    [created_at] => 2026-02-20 15:43:18
+    [updated_at] => 2026-02-20 15:43:18
+)
