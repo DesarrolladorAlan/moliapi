@@ -4,11 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Http;
 use OpenApi\Attributes as OA;
 
 #[OA\Tag(name: "Autenticación", description: "Endpoints para manejar la sesión del usuario")]
@@ -57,7 +54,8 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
-        $user = User::where('email', $request->email)->first();
+        /** @var \App\Models\User $user */
+        $user = auth()->user();
 
         // Generate a Personal Access Token via Passport
         $tokenResult = $user->createToken('login-token', ['profile', 'admin']);

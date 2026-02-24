@@ -15,15 +15,19 @@ use Illuminate\Support\Facades\Route;
 // Rutas públicas (no requieren autenticación)
 // =============================================
 Route::post('/register', [RegisteredUserController::class, 'store'])
+    ->middleware('throttle:5,1')
     ->name('api.register');
 
 Route::post('/login', [AuthenticatedSessionController::class, 'store'])
+    ->middleware('throttle:10,1')
     ->name('api.login');
 
 Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+    ->middleware('throttle:5,1')
     ->name('api.password.email');
 
 Route::post('/reset-password', [NewPasswordController::class, 'store'])
+    ->middleware('throttle:5,1')
     ->name('api.password.store');
 
 // =============================================
