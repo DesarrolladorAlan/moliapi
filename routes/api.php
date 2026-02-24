@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\EnsureTokenGuardRequest;
 
 // =============================================
 // Rutas públicas (no requieren autenticación)
@@ -19,7 +20,7 @@ Route::post('/register', [RegisteredUserController::class, 'store'])
     ->name('api.register');
 
 Route::post('/login', [AuthenticatedSessionController::class, 'store'])
-    ->middleware('throttle:10,1')
+    ->middleware(['throttle:5,1', EnsureTokenGuardRequest::class])
     ->name('api.login');
 
 Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
@@ -42,7 +43,7 @@ Route::middleware(['auth:api'])->group(function () {
 
     Route::get('/verify-email/{id}/{hash}', VerifyEmailController::class)
         ->middleware(['signed', 'throttle:6,1'])
-        ->name('api.verification.verify');
+        ->name('verification.verify');
 
     Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
         ->middleware('throttle:6,1')

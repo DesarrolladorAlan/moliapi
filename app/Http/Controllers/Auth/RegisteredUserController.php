@@ -51,7 +51,7 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
-        // Assign default role
+        // Asignar rol user con guard api
         $user->assignRole('user');
 
         return $this->createdResponse([
