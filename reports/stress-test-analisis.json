@@ -1,0 +1,6 @@
+{
+  "punto_quiebre_estimado": "> 100 VUs (bien optimizado)",
+  "tasa_error_maxima": "87.26114649681529%",
+  "tiempo_p95_maximo": "undefinedms",
+  "recomendacion": "Sistema estable bajo carga"
+}
